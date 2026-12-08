@@ -1,6 +1,6 @@
 # hazem120.github.io
 
-Personal portfolio of **Hazem Hassan**, Senior Software Engineer (Flutter · React Native), Cairo, Egypt.
+Personal portfolio of **Hazem Hassan**, Senior Software Engineer (Flutter, React Native & Web), Cairo, Egypt.
 
 Live at https://hazem120.github.io
 
