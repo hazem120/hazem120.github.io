@@ -113,6 +113,35 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 .chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(15,19,24,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -12px rgba(0,0,0,.7);font-family:'JetBrains Mono',monospace;font-size:12px;color:#E8EBF0;white-space:nowrap}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 @media (prefers-reduced-motion: reduce){.tw-caret{display:none}}
+/* == Task 4: Content motion == */
+.pill{transition:border-color .2s ease,color .2s ease,box-shadow .2s ease}
+.pill:hover{box-shadow:0 0 0 3px rgba(92,200,255,.12)}
+.marquee-2 .marquee-track{animation-duration:48s;animation-direction:reverse}
+.card{position:relative;overflow:hidden}
+.card>*{position:relative;z-index:1}
+.card::before,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.card::before{z-index:0;background:radial-gradient(400px circle at var(--cx,50%) var(--cy,50%),rgba(92,200,255,.10),transparent 40%)}
+.card::after{z-index:2;padding:1px;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(92,200,255,.55),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+@media (hover:hover) and (pointer:fine){.card:hover::before,.card:hover::after{opacity:1}}
+@media (prefers-reduced-motion:reduce){.card::before,.card::after{display:none}}
+html.js #projects .card.reveal.rv-done{transition:translate .3s ease,border-color .3s ease,transform .25s ease-out}
+.hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.hw-i{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--w,0)*60ms + 120ms)}
+.in .hw-i{transform:none}
+.sec-num{display:inline-block;min-width:2ch}
+.sec-line{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.in>.sec-line{transform:none}
+#experience{position:relative}
+#experience article{position:relative;padding-left:24px!important}
+.tl-dot{position:absolute;left:0;top:44px;width:9px;height:9px;border-radius:50%;background:#0A0C10;border:1px solid #2A323D;box-sizing:border-box;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.tl-dot.lit{background:var(--accent,#5CC8FF);border-color:var(--accent,#5CC8FF);box-shadow:0 0 0 4px rgba(92,200,255,.16),0 0 14px rgba(92,200,255,.55)}
+.tl-track{display:none}
+@media (min-width:720px){
+#experience article{padding-left:44px!important}
+.tl-dot{left:-4px}
+.tl-track{display:block;position:absolute;left:0;width:1px;background:#1C222B;pointer-events:none}
+.tl-fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:top;background:linear-gradient(180deg,#5CC8FF,#A78BFA);will-change:transform}
+}
 </style>
 </head>
 <body>
@@ -264,6 +293,41 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 <span>MongoDB</span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent)"></span>
 <span>REST APIs</span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent)"></span>
 <span>CI/CD</span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent)"></span>
+</div>
+</div>
+</div>
+
+<div class="marquee marquee-2" aria-hidden="true" style="padding: 12px 0; overflow: hidden; border-bottom: 1px solid #1C222B">
+<div class="marquee-track" style="display: flex; width: max-content; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B6573">
+<div style="display: flex; align-items: center; gap: 28px; padding-right: 28px">
+<span>CI/CD</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>REST APIs</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>MongoDB</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>AWS S3</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Firebase</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Riverpod</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>BLoC</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Nest.js</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Next.js</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Node.js</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Dart</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>React Native</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Flutter</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+</div>
+<div style="display: flex; align-items: center; gap: 28px; padding-right: 28px">
+<span>CI/CD</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>REST APIs</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>MongoDB</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>AWS S3</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Firebase</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Riverpod</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>BLoC</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Nest.js</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Next.js</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Node.js</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Dart</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>React Native</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
+<span>Flutter</span><span style="width: 3px; height: 3px; border-radius: 50%; background: #2A323D"></span>
 </div>
 </div>
 </div>
@@ -847,9 +911,12 @@ window.M = (() => {
   const GLYPHS = '!<>-_\\/[]{}—=+*^?#01';
 
   // Decode text from random glyphs, left to right (~25 fps glyph ticks). Resolves when the final text is in place.
+  const scrRuns = new WeakMap();
   M.scramble = (el, text, dur = 900) => new Promise(resolve => {
-    if (M.reduced || !el) { if (el) el.textContent = text; return resolve(); }
-    const prevPos = el.style.position;
+    if (M.reduced || !el) { if (el) { scrRuns.delete(el); el.textContent = text; } return resolve(); }
+    const prior = scrRuns.get(el), run = {};
+    const prevPos = prior ? prior.pos : el.style.position;
+    run.pos = prevPos; scrRuns.set(el, run);
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     const ghost = document.createElement('span');
     ghost.textContent = text; ghost.style.color = 'transparent';
@@ -864,8 +931,9 @@ window.M = (() => {
     const t0 = performance.now();
     let lastK = -1;
     const frame = () => {
+      if (scrRuns.get(el) !== run) return resolve();
       const t = performance.now() - t0;
-      if (t >= dur) { el.textContent = text; el.style.position = prevPos; return resolve(); }
+      if (t >= dur) { el.textContent = text; el.style.position = prevPos; scrRuns.delete(el); return resolve(); }
       let k = 0; while (k < n && t >= at(k)) k++;
       let g = '';
       for (let i = k; i < n; i++) g += text[i] === ' ' ? ' ' : GLYPHS[Math.random() * GLYPHS.length | 0];
@@ -967,6 +1035,116 @@ window.M = (() => {
         ty = M.clamp(dx, -1, 1) * 10; tx = M.clamp(-dy, -1, 1) * 10; kick();
       }), { passive: true });
       document.documentElement.addEventListener('pointerleave', () => { tx = ty = 0; kick(); });
+    }
+  }
+}
+// == Task 4: Content motion ==
+{
+  const M = window.M;
+  // Run fn once when el gains the Task 1 `in` class (one shared MutationObserver)
+  const hooks = new Map();
+  const onIn = (el, fn) => {
+    if (el.classList.contains('in')) return fn();
+    hooks.set(el, fn);
+  };
+  new MutationObserver(recs => recs.forEach(r => {
+    const f = hooks.get(r.target);
+    if (f && r.target.classList.contains('in')) { hooks.delete(r.target); f(); }
+  })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  // 1. Stat counters
+  if (!M.reduced) {
+    document.querySelectorAll('section[aria-label="At a glance"] > div').forEach(box => {
+      const el = box.firstElementChild, text = el.textContent.trim(), m = /^(\d+)(\D*)$/.exec(text);
+      if (m) el.textContent = '0' + m[2];
+      onIn(box, () => {
+        if (!m) return void M.scramble(el, text, 1100);
+        const n = +m[1], t0 = performance.now(), dur = 1400;
+        const tick = now => {
+          const k = Math.min(1, (now - t0) / dur), e = k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+          el.textContent = (k >= 1 ? n : Math.round(n * e)) + m[2];
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    });
+  }
+
+  // 5. Section headings: word mask slide, typed number, growing divider
+  if (!M.reduced) {
+    document.querySelectorAll('.reveal').forEach(row => {
+      const h2 = row.querySelector(':scope > h2'), line = row.querySelector(':scope > span[aria-hidden]');
+      const num = row.querySelector(':scope > span:not([aria-hidden])');
+      if (!h2 || !line || !num) return;
+      const words = h2.textContent.split(/\s+/).filter(Boolean);
+      h2.replaceChildren(...words.flatMap((w, i) => {
+        const o = document.createElement('span'), inner = document.createElement('span');
+        o.className = 'hw'; inner.className = 'hw-i'; inner.style.setProperty('--w', i);
+        inner.textContent = w; o.append(inner);
+        return i ? [' ', o] : [o];
+      }));
+      line.classList.add('sec-line');
+      num.classList.add('sec-num');
+      const final = num.textContent; num.textContent = '';
+      onIn(row, () => {
+        let i = 0;
+        const type = () => { num.textContent = final.slice(0, ++i); if (i < final.length) setTimeout(type, 90); };
+        setTimeout(type, 150);
+      });
+    });
+  }
+
+  // 2 + 3. Card spotlight and project tilt: one delegated pointer listener
+  if (M.fine && !M.reduced) {
+    let cur = null;
+    const reset = c => { if (c) c.style.transform = ''; };
+    const move = M.raf(e => {
+      const card = e.target.closest ? e.target.closest('.card') : null;
+      if (card !== cur) { reset(cur); cur = card && card.closest('#projects') ? card : null; }
+      if (!card) return;
+      const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty('--cx', x.toFixed(1) + 'px');
+      card.style.setProperty('--cy', y.toFixed(1) + 'px');
+      if (cur === card) {
+        const rx = -(y / r.height - 0.5) * 8, ry = (x / r.width - 0.5) * 8;
+        card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
+    });
+    document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') move(e); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { reset(cur); cur = null; }, { passive: true });
+  }
+
+  // 4. Experience timeline
+  const exp = document.getElementById('experience');
+  const arts = exp ? [...exp.querySelectorAll(':scope > article')] : [];
+  if (arts.length) {
+    const track = document.createElement('div'), fill = document.createElement('div');
+    track.className = 'tl-track'; fill.className = 'tl-fill';
+    track.setAttribute('aria-hidden', 'true'); track.append(fill); exp.append(track);
+    const dots = arts.map(a => {
+      const d = document.createElement('span');
+      d.className = 'tl-dot'; d.setAttribute('aria-hidden', 'true'); a.prepend(d); return d;
+    });
+    const desk = matchMedia('(min-width:720px)');
+    const layout = () => {
+      const top = arts[0].offsetTop;
+      track.style.top = top + 'px';
+      track.style.height = (arts[arts.length - 1].offsetTop + arts[arts.length - 1].offsetHeight - top) + 'px';
+    };
+    const update = M.raf(() => {
+      if (!desk.matches) { dots.forEach((d, i) => d.classList.toggle('lit', M.reduced || arts[i].classList.contains('in'))); return; }
+      const q = track.getBoundingClientRect();
+      const h = M.reduced ? q.height : M.clamp(innerHeight * 0.6 - q.top, 0, q.height);
+      fill.style.transform = 'scaleY(' + (q.height ? h / q.height : 0).toFixed(4) + ')';
+      dots.forEach(d => d.classList.toggle('lit', d.getBoundingClientRect().top + 4.5 - q.top <= h));
+    });
+    layout(); update();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { layout(); update(); }).observe(exp);
+    addEventListener('resize', () => { layout(); update(); }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); update(); });
+    if (!M.reduced) {
+      addEventListener('scroll', update, { passive: true });
+      arts.forEach(a => onIn(a, update));
     }
   }
 }
