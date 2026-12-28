@@ -77,11 +77,11 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 .shine{position:relative;overflow:hidden;isolation:isolate}
 .shine::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%)}
 .shine:hover::after{transform:translateX(100%);transition:transform .7s ease}
-.hero-visual{flex:1 1 300px;min-width:0;position:relative;display:flex;justify-content:center;align-items:center;perspective:1000px}
+.hero-visual{flex:1 1 300px;min-width:0;position:relative;display:flex;justify-content:center;align-items:center}
 @media (max-width:899.98px){.hero-visual{display:none}}
 .hv-glow{position:absolute;left:0;right:0;top:50%;height:440px;margin-top:-220px;background:radial-gradient(closest-side,rgba(92,200,255,.34),rgba(167,139,250,.16) 50%,transparent 80%);filter:blur(40px);pointer-events:none}
 .phone-float{animation:float 7s ease-in-out infinite}
-.phone{position:relative;width:280px;height:570px;box-sizing:border-box;padding:9px;border-radius:44px;background:linear-gradient(150deg,#2A323D 0%,#1C222B 22%,#1C222B 78%,#262E39 100%);box-shadow:0 0 0 1px #2A323D,inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 3px #11151B,0 50px 90px -30px rgba(0,0,0,.85),0 30px 70px -40px rgba(92,200,255,.35);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.phone{position:relative;width:280px;height:570px;box-sizing:border-box;padding:9px;border-radius:44px;background:linear-gradient(150deg,#2A323D 0%,#1C222B 22%,#1C222B 78%,#262E39 100%);box-shadow:0 0 0 1px #2A323D,inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 3px #11151B,0 50px 90px -30px rgba(0,0,0,.85),0 30px 70px -40px rgba(92,200,255,.35);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
 .phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2A323D}
 .phone::before{left:-3px;top:118px;height:30px;box-shadow:0 46px 0 #2A323D,0 92px 0 #2A323D}
 .phone::after{right:-3px;top:164px;height:74px}
