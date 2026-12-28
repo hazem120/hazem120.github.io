@@ -18,6 +18,7 @@
 <style>
 body{margin:0;background:#0A0C10}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:#7DD3FC}a:hover{color:#BAE6FD}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes gridPan{to{background-position:28px 28px}}
@@ -173,7 +174,7 @@ html.js #projects .card.reveal.rv-done{transition:translate .3s ease,border-colo
 @keyframes shimmer{to{background-position:200% 0}}
 #to-top{position:fixed;right:20px;bottom:20px;z-index:90;width:44px;height:44px;padding:0;border:1px solid #2A323D;border-radius:50%;background:rgba(15,19,24,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#E8EBF0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.7,.2,1),visibility 0s linear .25s}
 #to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
-#to-top svg{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
+#to-top svg:not(.arrow){position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
 #to-top .ring{fill:none;stroke:#5CC8FF;stroke-width:2;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4}
 #to-top .arrow{position:relative}
 #intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:#0A0C10;clip-path:inset(0 0 0 0);transition:clip-path .28s cubic-bezier(.7,0,.2,1)}
@@ -185,6 +186,25 @@ html.js #projects .card.reveal.rv-done{transition:translate .3s ease,border-colo
 @keyframes introDraw{to{stroke-dashoffset:0}}
 @keyframes introFill{to{opacity:1;fill-opacity:1}}
 @media (prefers-reduced-motion: reduce){#contact h2{animation:none!important;background-position:50% 0}}
+/* == Final fixes == */
+html:not(.js) .cp-open,html:not(.js) .copy-btn{display:none}
+h1#hero-name:focus{outline:none}
+@media (max-width:600px){
+#top section[id],#top #education{scroll-margin-top:112px}
+#site-header nav{padding:6px 16px!important;gap:0 12px!important}
+#nav-links{flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:0 22px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#nav-links::-webkit-scrollbar{display:none}
+#nav-links a{flex:none;white-space:nowrap;display:flex;align-items:center;min-height:44px;padding:0!important}
+}
+@media print{
+html.js .reveal:not(.in){opacity:1;translate:none;filter:none}
+.reveal,.hw-i,.sec-line{transition:none!important}
+html.js .rise{opacity:1;animation:none}
+.hw-i{transform:none}
+.sec-line{transform:none}
+#intro,#to-top,.cp,#toast,#progress,#bg-canvas,#spot{display:none!important}
+#site-header{position:static}
+}
 </style>
 </head>
 <body>
@@ -211,7 +231,7 @@ html.js #projects .card.reveal.rv-done{transition:translate .3s ease,border-colo
 <a href="#projects" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Projects</a>
 <a href="#contact" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Contact</a>
 </div>
-<button type="button" id="cp-open" class="cp-open" aria-haspopup="dialog" aria-label="Open command menu"><span>Search</span><kbd id="cp-kbd">Ctrl K</kbd></button>
+<button type="button" id="cp-open" class="cp-open" aria-haspopup="dialog" aria-expanded="false" aria-label="Search commands"><span>Search</span><kbd id="cp-kbd">Ctrl K</kbd></button>
 </nav>
 </header>
 
@@ -765,9 +785,6 @@ window.M = (() => {
   const M = window.M;
 
   // Scroll reveals
-  document.querySelectorAll('[data-stagger]').forEach(c => {
-    [...c.children].forEach((el, i) => el.style.setProperty('--i', i));
-  });
   const reveals = document.querySelectorAll('.reveal');
   const show = el => {
     el.classList.add('in');
@@ -777,8 +794,16 @@ window.M = (() => {
     reveals.forEach(el => { el.classList.add('in', 'rv-done'); });
   } else {
     const io = new IntersectionObserver(entries => {
+      const seen = new Map();
       entries.forEach(e => {
-        if (e.isIntersecting) { io.unobserve(e.target); show(e.target); }
+        if (!e.isIntersecting) return;
+        const el = e.target, c = el.parentElement;
+        io.unobserve(el);
+        if (c && c.hasAttribute('data-stagger')) {
+          const k = seen.get(c) || 0; seen.set(c, k + 1);
+          el.style.setProperty('--i', k);
+        }
+        show(el);
       });
     }, { threshold: 0.12 });
     reveals.forEach(el => io.observe(el));
@@ -793,7 +818,9 @@ window.M = (() => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? M.clamp(y / max, 0, 1) : 0) + ')';
     header.classList.toggle('scrolled', y > 8);
-    const pinned = header.contains(document.activeElement) || document.documentElement.hasAttribute('data-palette-open');
+    let fv = false;
+    try { fv = !!header.querySelector(':focus-visible'); } catch (_) { fv = header.contains(document.activeElement); }
+    const pinned = fv || document.documentElement.hasAttribute('data-palette-open');
     if (pinned || y <= 400 || y < lastY) header.classList.remove('hide');
     else if (y > lastY) header.classList.add('hide');
     lastY = y;
@@ -818,6 +845,11 @@ window.M = (() => {
   const setActive = id => {
     active = links.find(l => l.getAttribute('href') === '#' + id) || null;
     links.forEach(l => { if (l === active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    if (active && linksBox.scrollWidth > linksBox.clientWidth) {
+      const l0 = active.offsetLeft, l1 = l0 + active.offsetWidth, v0 = linksBox.scrollLeft, v1 = v0 + linksBox.clientWidth;
+      if (l0 < v0) linksBox.scrollTo({ left: Math.max(0, l0 - 16), behavior: M.reduced ? 'instant' : 'smooth' });
+      else if (l1 > v1) linksBox.scrollTo({ left: l1 - linksBox.clientWidth + 16, behavior: M.reduced ? 'instant' : 'smooth' });
+    }
     place();
   };
   links.forEach(l => {
@@ -857,6 +889,14 @@ window.M = (() => {
         return { x: Math.random() * w, y: Math.random() * h, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 1.2 + Math.random() };
       });
       packets = [];
+    }
+
+    function resizeOnly() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (const p of nodes) { if (p.x > w) p.x %= w; if (p.y > h) p.y %= h; }
     }
 
     function step() {
@@ -931,7 +971,7 @@ window.M = (() => {
     let rt;
     addEventListener('resize', () => {
       clearTimeout(rt);
-      rt = setTimeout(() => { build(); draw(0, false); }, 200);
+      rt = setTimeout(() => { if (innerWidth !== w) build(); else resizeOnly(); draw(0, false); }, 200);
     }, { passive: true });
 
     if (M.fine) {
@@ -1099,15 +1139,27 @@ window.M = (() => {
     if (f && r.target.classList.contains('in')) { hooks.delete(r.target); f(); }
   })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
+  // Final-state setters, run before print so nothing prints at its pre-reveal state
+  const finals = [];
+  addEventListener('beforeprint', () => finals.forEach(f => f()));
+
   // 1. Stat counters
   if (!M.reduced) {
     document.querySelectorAll('section[aria-label="At a glance"] > div').forEach(box => {
-      const el = box.firstElementChild, text = el.textContent.trim(), m = /^(\d+)(\D*)$/.exec(text);
-      if (m) el.textContent = '0' + m[2];
+      const p = box.firstElementChild, text = p.textContent.trim(), m = /^(\d+)(\D*)$/.exec(text);
+      const real = document.createElement('span'), el = document.createElement('span');
+      real.className = 'sr-only'; real.textContent = text;
+      el.setAttribute('aria-hidden', 'true'); el.style.display = 'inline-block';
+      el.textContent = m ? '0' + m[2] : text;
+      p.replaceChildren(real, el);
+      let fin = false;
+      finals.push(() => { fin = true; el.textContent = text; });
       onIn(box, () => {
+        if (fin) return;
         if (!m) return void M.scramble(el, text, 1100);
         const n = +m[1], t0 = performance.now(), dur = 1400;
         const tick = now => {
+          if (fin) return;
           const k = Math.min(1, (now - t0) / dur), e = k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
           el.textContent = (k >= 1 ? n : Math.round(n * e)) + m[2];
           if (k < 1) requestAnimationFrame(tick);
@@ -1133,9 +1185,11 @@ window.M = (() => {
       line.classList.add('sec-line');
       num.classList.add('sec-num');
       const final = num.textContent; num.textContent = '';
+      let nfin = false;
+      finals.push(() => { nfin = true; num.textContent = final; });
       onIn(row, () => {
         let i = 0;
-        const type = () => { num.textContent = final.slice(0, ++i); if (i < final.length) setTimeout(type, 90); };
+        const type = () => { if (nfin) return; num.textContent = final.slice(0, ++i); if (i < final.length) setTimeout(type, 90); };
         setTimeout(type, 150);
       });
     });
@@ -1296,13 +1350,22 @@ window.M = (() => {
   addEventListener('scroll', updUp, { passive: true });
   addEventListener('resize', updUp, { passive: true });
   updUp();
-  up.addEventListener('click', () => scrollTo({ top: 0, behavior: M.reduced ? 'auto' : 'smooth' }));
+  const h1 = document.getElementById('hero-name');
+  if (h1) h1.setAttribute('tabindex', '-1');
+  up.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: M.reduced ? 'instant' : 'smooth' });
+    if (h1) h1.focus({ preventScroll: true });
+  });
 
   // -- Command palette --
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const kbd = $('cp-kbd');
   if (kbd) kbd.textContent = mac ? '\u2318K' : 'Ctrl K';
-  const go = (hash) => () => { location.hash = hash; };
+  const go = (hash) => () => {
+    const t = document.querySelector(hash);
+    if (t) t.scrollIntoView({ behavior: M.reduced ? 'instant' : 'smooth', block: 'start' });
+    history.replaceState(null, '', hash);
+  };
   const ext = (url) => () => { window.open(url, '_blank', 'noopener'); };
   const cmds = [
     ['Go to Overview', 'section top about', go('#overview')],
@@ -1321,6 +1384,7 @@ window.M = (() => {
   wrap.innerHTML = '<div class="cp-panel" role="dialog" aria-modal="true" aria-label="Command menu"><input class="cp-input" type="text" role="combobox" aria-expanded="true" aria-controls="cp-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command\u2026" autocomplete="off" spellcheck="false"><ul class="cp-list" id="cp-list" role="listbox" aria-label="Commands"></ul><p class="cp-empty" hidden>No matching commands</p><p class="cp-foot" aria-hidden="true">\u2191\u2193 navigate \u00b7 \u21b5 select \u00b7 esc close</p></div>';
   document.body.appendChild(wrap);
   const panel = wrap.firstChild, input = panel.querySelector('input'), list = panel.querySelector('ul'), empty = panel.querySelector('.cp-empty');
+  const openBtn = $('cp-open');
   let shown = [], idx = 0, isOpen = false, lastFocus = null;
   const render = () => {
     const q = input.value.trim().toLowerCase();
@@ -1358,6 +1422,7 @@ window.M = (() => {
     render();
     root.setAttribute('data-palette-open', '');
     wrap.classList.add('open');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
     input.focus();
   };
   const close = () => {
@@ -1365,7 +1430,8 @@ window.M = (() => {
     isOpen = false;
     wrap.classList.remove('open');
     root.removeAttribute('data-palette-open');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   };
   const run = (i) => {
     const c = shown[i];
@@ -1396,7 +1462,6 @@ window.M = (() => {
       isOpen ? close() : open();
     }
   });
-  const openBtn = $('cp-open');
   if (openBtn) openBtn.addEventListener('click', open);
 }
 </script>
