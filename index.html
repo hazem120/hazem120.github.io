@@ -59,7 +59,7 @@ html.js .reveal.rv-done{transition:translate .3s ease,border-color .3s ease;tran
 #nav-links{position:relative}
 #nav-links a{transition:color .2s ease}
 #nav-links a:hover,#nav-links a[aria-current="true"]{color:#E8EBF0!important}
-#nav-ind{position:absolute;left:0;bottom:6px;height:2px;width:100px;border-radius:2px;background:linear-gradient(90deg,#5CC8FF,#A78BFA);transform:translateX(0);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+#nav-ind{position:absolute;left:0;top:0;height:2px;width:100px;border-radius:2px;background:linear-gradient(90deg,#5CC8FF,#A78BFA);transform:translateX(0);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 html.js .rise{opacity:1}
 html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
@@ -659,7 +659,7 @@ window.M = (() => {
     if (!a) { ind.style.opacity = 0; return; }
     ind.style.opacity = 1;
     ind.style.width = a.offsetWidth + 'px';
-    ind.style.transform = 'translateX(' + a.offsetLeft + 'px) translateY(' + (a.offsetTop - links[0].offsetTop) + 'px)';
+    ind.style.transform = 'translateX(' + a.offsetLeft + 'px) translateY(' + (a.offsetTop + a.offsetHeight - 8) + 'px)';
   };
   const setActive = id => {
     active = links.find(l => l.getAttribute('href') === '#' + id) || null;
@@ -667,8 +667,8 @@ window.M = (() => {
     place();
   };
   links.forEach(l => {
-    l.addEventListener('mouseenter', () => { hovered = l; place(); });
-    l.addEventListener('mouseleave', () => { hovered = null; place(); });
+    l.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; hovered = l; place(); });
+    l.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; hovered = null; place(); });
   });
   addEventListener('resize', M.raf(place), { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
