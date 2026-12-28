@@ -27,6 +27,8 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes livePing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+html.js .rise{animation:none;opacity:0}
+html.js.hero-go .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 .bg-grid{animation:gridPan 14s linear infinite;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 25%,#000 25%,transparent 100%)}
 .bg-net{-webkit-mask-image:radial-gradient(ellipse 95% 85% at 50% 40%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 95% 85% at 50% 40%,#000 45%,transparent 100%)}
 .packet{stroke-dasharray:7 93;animation:packet var(--t,4s) linear infinite;animation-delay:var(--d,0s)}
@@ -44,8 +46,23 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 .btn:hover{translate:0 -2px;filter:brightness(1.1)}
 .pill{transition:border-color .2s ease,color .2s ease}
 .pill:hover{border-color:var(--accent)!important;color:#FFFFFF!important}
-@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* == Task 1: Motion foundation, nav and reveals == */
+:focus-visible{outline:2px solid var(--accent,#5CC8FF);outline-offset:3px;border-radius:6px}
+html.js .reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1),filter .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+html.js .reveal:not(.in){opacity:0;translate:0 24px;filter:blur(6px)}
+html.js .reveal.rv-done{transition:translate .3s ease,border-color .3s ease;transition-delay:0s}
+#top section[id],#top #education{scroll-margin-top:80px}
+#progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#5CC8FF,#A78BFA);pointer-events:none}
+#site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid #1C222B;background:rgba(10,12,16,.72);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
+#site-header.scrolled{border-bottom-color:#2A323D;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#site-header.hide{transform:translateY(-100%)}
+#nav-links{position:relative}
+#nav-links a{transition:color .2s ease}
+#nav-links a:hover,#nav-links a[aria-current="true"]{color:#E8EBF0!important}
+#nav-ind{position:absolute;left:0;bottom:6px;height:2px;width:100px;border-radius:2px;background:linear-gradient(90deg,#5CC8FF,#A78BFA);transform:translateX(0);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+html.js .rise{opacity:1}
+html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 </style>
 </head>
 <body>
@@ -108,18 +125,20 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 </svg>
 </div>
 
-<header style="position: relative; z-index: 1; border-bottom: 1px solid #1C222B; background: rgba(10, 12, 16, 0.6)">
+<div id="progress" aria-hidden="true"></div>
+<header id="site-header">
 <nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #E8EBF0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">
 <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 9px; background: #5CC8FF; color: #0A0C10; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">HH</span>
 <span>Hazem Hassan</span>
 </a>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 14px">
+<div id="nav-links" style="display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 14px">
+<span id="nav-ind" aria-hidden="true"></span>
 <a href="#overview" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Overview</a>
 <a href="#stack" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Stack</a>
 <a href="#experience" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Experience</a>
 <a href="#projects" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Projects</a>
-<a href="#contact" style="color: #E8EBF0; text-decoration: none; padding: 12px 0">Contact</a>
+<a href="#contact" style="color: #9BA3AF; text-decoration: none; padding: 12px 0">Contact</a>
 </div>
 </nav>
 </header>
@@ -152,20 +171,20 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 </div>
 </section>
 
-<section aria-label="At a glance" class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #1C222B; border: 1px solid #1C222B; border-radius: 16px; overflow: hidden">
-<div style="background: #0F1318; padding: 24px">
+<section aria-label="At a glance" data-stagger style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #1C222B; border: 1px solid #1C222B; border-radius: 16px; overflow: hidden">
+<div class="reveal" style="background: #0F1318; padding: 24px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; color: #5CC8FF">4+</p>
 <p style="margin: 4px 0 0; font-size: 13px; color: #9BA3AF">years shipping production apps</p>
 </div>
-<div style="background: #0F1318; padding: 24px">
+<div class="reveal" style="background: #0F1318; padding: 24px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; color: #5CC8FF">14+</p>
 <p style="margin: 4px 0 0; font-size: 13px; color: #9BA3AF">apps shipped</p>
 </div>
-<div style="background: #0F1318; padding: 24px">
+<div class="reveal" style="background: #0F1318; padding: 24px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; color: #5CC8FF">3</p>
 <p style="margin: 4px 0 0; font-size: 13px; color: #9BA3AF">markets: Egypt, UAE, Saudi Arabia</p>
 </div>
-<div style="background: #0F1318; padding: 24px">
+<div class="reveal" style="background: #0F1318; padding: 24px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; color: #5CC8FF">AI</p>
 <p style="margin: 4px 0 0; font-size: 13px; color: #9BA3AF">power user: AI is part of how I build, review and ship</p>
 </div>
@@ -245,7 +264,7 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em">Stack</h2>
 <span aria-hidden="true" style="flex: 1; height: 1px; background: #1C222B"></span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div data-stagger style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <div class="card reveal" style="padding: 24px; border: 1px solid #1C222B; border-radius: 14px; background: #0F1318">
 <p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8B93A0">01 · mobile</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -407,7 +426,7 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 </ul>
 </article>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div data-stagger style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
 
 <article id="project-alouf" class="card reveal" style="display: flex; flex-direction: column; padding: 28px; border: 1px solid #1C222B; border-radius: 16px; background: #0F1318">
 <p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B93A0"><span>fleet &amp; trips</span><span>Apr 2026 → now</span></p>
@@ -555,5 +574,113 @@ a{color:#7DD3FC}a:hover{color:#BAE6FD}
 </footer>
 
 </div>
+<script>
+document.documentElement.classList.add('js');
+window.M = (() => {
+  const root = document.documentElement;
+  const M = {
+    reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    fine: matchMedia('(hover: hover) and (pointer: fine)').matches,
+    holdHero: false,
+    raf(fn) {
+      let queued = false, args;
+      return (...a) => {
+        args = a;
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; fn(...args); });
+      };
+    },
+    lerp: (a, b, t) => a + (b - a) * t,
+    clamp: (v, min, max) => Math.min(max, Math.max(min, v)),
+    _heroQ: [],
+    _heroGo: false,
+    onHeroStart(fn) { if (M._heroGo) fn(); else M._heroQ.push(fn); },
+    releaseHero() {
+      if (M._heroGo) return;
+      M._heroGo = true;
+      root.classList.add('hero-go');
+      M._heroQ.splice(0).forEach(fn => fn());
+    }
+  };
+  return M;
+})();
+
+// == Task 1: Motion foundation, nav and reveals ==
+{
+  const M = window.M;
+
+  // Scroll reveals
+  document.querySelectorAll('[data-stagger]').forEach(c => {
+    [...c.children].forEach((el, i) => el.style.setProperty('--i', i));
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const show = el => {
+    el.classList.add('in');
+    setTimeout(() => el.classList.add('rv-done'), 800 + (parseInt(el.style.getPropertyValue('--i')) || 0) * 70 + 50);
+  };
+  if (M.reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => { el.classList.add('in', 'rv-done'); });
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { io.unobserve(e.target); show(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  // Header + progress
+  const header = document.getElementById('site-header');
+  const bar = document.getElementById('progress');
+  let lastY = window.scrollY;
+  const onScroll = M.raf(() => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? M.clamp(y / max, 0, 1) : 0) + ')';
+    header.classList.toggle('scrolled', y > 8);
+    const pinned = header.contains(document.activeElement) || document.documentElement.hasAttribute('data-palette-open');
+    if (pinned || y <= 400 || y < lastY) header.classList.remove('hide');
+    else if (y > lastY) header.classList.add('hide');
+    lastY = y;
+  });
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  header.addEventListener('focusin', () => header.classList.remove('hide'));
+  onScroll();
+
+  // Active section indicator
+  const linksBox = document.getElementById('nav-links');
+  const ind = document.getElementById('nav-ind');
+  const links = [...linksBox.querySelectorAll('a')];
+  let active = null, hovered = null;
+  const place = () => {
+    const a = hovered || active;
+    if (!a) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1;
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + a.offsetLeft + 'px) translateY(' + (a.offsetTop - links[0].offsetTop) + 'px)';
+  };
+  const setActive = id => {
+    active = links.find(l => l.getAttribute('href') === '#' + id) || null;
+    links.forEach(l => { if (l === active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    place();
+  };
+  links.forEach(l => {
+    l.addEventListener('mouseenter', () => { hovered = l; place(); });
+    l.addEventListener('mouseleave', () => { hovered = null; place(); });
+  });
+  addEventListener('resize', M.raf(place), { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  if ('IntersectionObserver' in window) {
+    const sio = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('#overview, #stack, #experience, #projects, #contact').forEach(s => sio.observe(s));
+  }
+
+  queueMicrotask(() => { if (!M.holdHero) M.releaseHero(); });
+}
+</script>
 </body>
 </html>
