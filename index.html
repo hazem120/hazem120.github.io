@@ -38,8 +38,6 @@ html.js.hero-go .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation
 .live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#4ADE80;animation:livePing 2s ease-out infinite}
 .card{transition:translate .3s ease,border-color .3s ease}
 .card:hover{translate:0 -4px;border-color:#3A4757!important}
-.btn{transition:translate .2s ease,filter .2s ease}
-.btn:hover{translate:0 -2px;filter:brightness(1.1)}
 .pill{transition:border-color .2s ease,color .2s ease}
 .pill:hover{border-color:var(--accent)!important;color:#FFFFFF!important}
 /* == Task 1: Motion foundation, nav and reveals == */
@@ -62,6 +60,59 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 /* == Task 2: Interactive background and cursor spotlight == */
 #spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(92,200,255,.07),transparent 40%)}
 #spot.on{opacity:1}
+/* == Task 3: Hero upgrade == */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.scr-g{color:#5CC8FF;opacity:.7}
+#hero-name + p{text-wrap:pretty}
+@keyframes blink{50%{opacity:0}}
+.role-line{margin:18px 0 0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:#9BA3AF}
+.tw{white-space:nowrap}
+.tw-word{background:linear-gradient(90deg,#5CC8FF,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tw-caret{display:inline-block;margin-left:2px;color:#5CC8FF;font-weight:300;animation:blink 1s steps(1) infinite}
+.tw.typing .tw-caret{animation:none}
+@media (max-width:600px){.role-line{font-size:22px}}
+.btn{transition:translate .4s ease,filter .2s ease;translate:var(--mx,0px) calc(var(--my,0px) + var(--lift,0px))}
+.btn:hover{--lift:-2px;filter:brightness(1.1)}
+.btn.mag{transition:translate .15s ease-out,filter .2s ease}
+.shine{position:relative;overflow:hidden;isolation:isolate}
+.shine::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%)}
+.shine:hover::after{transform:translateX(100%);transition:transform .7s ease}
+.hero-visual{flex:1 1 300px;min-width:0;position:relative;display:flex;justify-content:center;align-items:center;perspective:1000px}
+@media (max-width:899.98px){.hero-visual{display:none}}
+.hv-glow{position:absolute;left:0;right:0;top:50%;height:440px;margin-top:-220px;background:radial-gradient(closest-side,rgba(92,200,255,.34),rgba(167,139,250,.16) 50%,transparent 80%);filter:blur(40px);pointer-events:none}
+.phone-float{animation:float 7s ease-in-out infinite}
+.phone{position:relative;width:280px;height:570px;box-sizing:border-box;padding:9px;border-radius:44px;background:linear-gradient(150deg,#2A323D 0%,#1C222B 22%,#1C222B 78%,#262E39 100%);box-shadow:0 0 0 1px #2A323D,inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 3px #11151B,0 50px 90px -30px rgba(0,0,0,.85),0 30px 70px -40px rgba(92,200,255,.35);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2A323D}
+.phone::before{left:-3px;top:118px;height:30px;box-shadow:0 46px 0 #2A323D,0 92px 0 #2A323D}
+.phone::after{right:-3px;top:164px;height:74px}
+.ps{position:relative;height:100%;border-radius:35px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(130% 55% at 50% -5%,#10202C 0%,#0A0C10 60%);color:#E8EBF0;font-family:'Inter',system-ui,sans-serif}
+.ps::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.06),transparent 30%)}
+.ps-island{position:absolute;top:10px;left:50%;width:88px;height:26px;margin-left:-44px;border-radius:20px;background:#000;z-index:2}
+.ps-island::after{content:"";position:absolute;right:10px;top:9px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2B3A52,#0B0F16 70%)}
+.ps-status{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 22px 0 30px;font-size:12px;font-weight:600;letter-spacing:.01em}
+.ps-status svg{display:block}
+.ps-head{display:flex;justify-content:space-between;align-items:center;padding:4px 18px 0}
+.ps-kick{margin:0;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8B93A0}
+.ps-title{margin:2px 0 0;display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.ps-icon{width:34px;height:34px;border-radius:11px;border:1px solid #1C222B;background:#0F1318;display:flex;align-items:center;justify-content:center;color:#9BA3AF}
+.ps-map{position:relative;flex:1;margin:14px 12px 0;border-radius:20px;overflow:hidden;background:#0C1015;border:1px solid #1C222B}
+.ps-map svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes routeDraw{from{stroke-dashoffset:1}}
+.ps-route{stroke-dasharray:1;stroke-dashoffset:0;animation:routeDraw 1.6s cubic-bezier(.4,0,.2,1) .5s both}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+.ps-ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+.ps-card{margin:10px 12px 0;padding:12px 14px 14px;border-radius:16px;background:#0F1318;border:1px solid #1C222B}
+.ps-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500}
+.ps-bar{position:relative;margin-top:10px;height:6px;border-radius:6px;background:#1C222B;overflow:hidden}
+@keyframes psFill{from{transform:translateX(-68%)}to{transform:translateX(-36%)}}
+.ps-fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#5CC8FF,#A78BFA);transform:translateX(-50%);animation:psFill 3.2s ease-in-out infinite alternate}
+.ps-cta{position:relative;margin:10px 12px 0;height:46px;border-radius:14px;background:#5CC8FF;color:#0A0C10;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+@keyframes ctaPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.05,1.4);opacity:0}}
+.ps-cta::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #5CC8FF;animation:ctaPulse 2.2s ease-out infinite}
+.ps-home{flex:none;width:100px;height:4px;margin:12px auto 8px;border-radius:4px;background:rgba(232,235,240,.4)}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(15,19,24,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -12px rgba(0,0,0,.7);font-family:'JetBrains Mono',monospace;font-size:12px;color:#E8EBF0;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+@media (prefers-reduced-motion: reduce){.tw-caret{display:none}}
 </style>
 </head>
 <body>
@@ -94,16 +145,17 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 <main style="position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 24px">
 
 <section aria-label="Intro" style="padding: 80px 0 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 999 1 520px; min-width: 0">
+<div style="flex: 999 1 460px; min-width: 0">
 <p class="rise" style="--d: 0s; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 32px; padding: 6px 14px; border: 1px solid #232A34; border-radius: 999px; background: rgba(15, 19, 24, 0.8); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9BA3AF">
 <span aria-hidden="true" class="live-dot" style="position: relative; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80"></span>
 <span>Currently shipping at Ment'ech</span>
 </p>
-<h1 class="rise" style="--d: 0.08s; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 76px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02">Hazem Hassan</h1>
+<h1 id="hero-name" aria-label="Hazem Hassan" class="rise" style="--d: 0.08s; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 76px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02">Hazem Hassan</h1>
 <p class="rise" style="--d: 0.16s; margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #9BA3AF">Senior Software Engineer · Flutter + Full-Stack Web (Next.js · NestJS) · Cairo, Egypt</p>
-<p class="rise" style="--d: 0.24s; margin: 28px 0 0; max-width: 620px; font-size: 22px; line-height: 1.5; color: #C9CED6">I build production Flutter and React Native apps for iOS and Android, and full-stack web products with Next.js and Nest.js. I like owning the hard parts: live trip flows, contract and payment logic, connected devices.</p>
-<div class="rise" style="--d: 0.32s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
-<a class="btn" href="mailto:hazem.hassan120@gmail.com" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 10px; background: #5CC8FF; color: #0A0C10; font-weight: 600; font-size: 15px; text-decoration: none">
+<p class="rise role-line" style="--d: 0.24s" aria-live="off"><span class="sr-only">I build Flutter and React Native apps, Next.js products and NestJS APIs.</span><span aria-hidden="true">I build <span class="tw"><span id="tw-word" class="tw-word">Flutter apps</span><span class="tw-caret">|</span></span></span></p>
+<p class="rise" style="--d: 0.32s; margin: 28px 0 0; max-width: 620px; font-size: 22px; line-height: 1.5; color: #C9CED6">I build production Flutter and React Native apps for iOS and Android, and full-stack web products with Next.js and Nest.js. I like owning the hard parts: live trip flows, contract and payment logic, connected devices.</p>
+<div class="rise" style="--d: 0.4s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+<a class="btn shine" href="mailto:hazem.hassan120@gmail.com" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 10px; background: #5CC8FF; color: #0A0C10; font-weight: 600; font-size: 15px; text-decoration: none">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
 <span>Email me</span>
 </a>
@@ -116,6 +168,49 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
 </a>
 </div>
+</div>
+<div class="hero-visual rise" style="--d: 0.2s" aria-hidden="true">
+<div class="hv-glow"></div>
+<div class="phone-float">
+<div class="phone" id="phone">
+<div class="ps">
+<div class="ps-island"></div>
+<div class="ps-status"><span>9:41</span><span style="display: flex; align-items: center; gap: 6px"><svg width="17" height="11" viewBox="0 0 17 11" fill="#E8EBF0"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3.5" stroke="#E8EBF0" stroke-opacity=".45"/><rect x="2.5" y="2.5" width="13" height="7" rx="2" fill="#E8EBF0"/><path d="M22.5 4v4" stroke="#E8EBF0" stroke-opacity=".45" stroke-linecap="round"/></svg></span></div>
+<div class="ps-head">
+<div><p class="ps-kick">route · 4 stops</p><p class="ps-title">Trip · Live<span class="live-dot" style="position: relative; width: 7px; height: 7px; border-radius: 50%; background: #4ADE80"></span></p></div>
+<div class="ps-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg></div>
+</div>
+<div class="ps-map">
+<svg id="ps-svg" viewBox="0 0 236 230" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="ps-rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5CC8FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+<path d="M150 -10 C 175 40, 230 60, 250 70 L250 -10Z" fill="#5CC8FF" fill-opacity=".05"/>
+<rect x="104" y="160" width="56" height="44" rx="8" fill="#4ADE80" fill-opacity=".05"/>
+<g fill="none" stroke="#141A22" stroke-linecap="round"><path stroke-width="9" d="M-10 72 L250 30"/><path stroke-width="9" d="M-10 170 L250 122"/><path stroke-width="9" d="M54 -10 L84 250"/><path stroke-width="9" d="M168 -10 L186 250"/><path stroke-width="4" d="M-10 120 L250 76"/><path stroke-width="4" d="M-10 222 L250 176"/><path stroke-width="4" d="M120 -10 L136 250"/><path stroke-width="4" d="M10 -10 L28 250"/></g>
+<path id="ps-route" d="M36 200 C 52 176, 66 152, 92 140 C 116 129, 128 136, 150 128 C 178 118, 188 84, 204 48" fill="none" stroke="#5CC8FF" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+<path class="ps-route" pathLength="1" d="M36 200 C 52 176, 66 152, 92 140 C 116 129, 128 136, 150 128 C 178 118, 188 84, 204 48" fill="none" stroke="url(#ps-rg)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="36" cy="200" r="5" fill="#5CC8FF"/>
+<circle class="ps-ping" cx="92" cy="140" r="6" fill="#5CC8FF"/>
+<circle cx="92" cy="140" r="6" fill="#0A0C10" stroke="#5CC8FF" stroke-width="2.5"/>
+<circle cx="150" cy="128" r="5" fill="#0A0C10" stroke="#3A4757" stroke-width="2"/>
+<circle cx="204" cy="48" r="9" fill="#A78BFA" fill-opacity=".18"/>
+<circle cx="204" cy="48" r="5" fill="#0A0C10" stroke="#A78BFA" stroke-width="2.5"/>
+<g id="ps-car">
+<circle r="10" fill="#5CC8FF" fill-opacity=".22"/>
+<circle r="5" fill="#E8EBF0" stroke="#5CC8FF" stroke-width="2.5"/>
+<animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0.344;0.344;0.59;0.59;1;1" keyTimes="0;0.28;0.38;0.58;0.68;0.94;1"><mpath href="#ps-route"/></animateMotion>
+<animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.04;0.96;1"/>
+</g>
+</svg>
+</div>
+<div class="ps-card"><div class="ps-row"><span>Stop 2 of 4 · ETA 6 min</span></div><div class="ps-bar"><div class="ps-fill"></div></div></div>
+<div class="ps-cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Arrived</div>
+<div class="ps-home"></div>
+</div>
+</div>
+</div>
+<span class="chip float" style="--fd: -1s; top: 15%; left: -36px"><i style="--c: #5CC8FF"></i>BLoC</span>
+<span class="chip float" style="--fd: -3s; top: 47%; right: -14px"><i style="--c: #4ADE80"></i>60 fps</span>
+<span class="chip float" style="--fd: -5s; bottom: 13%; left: -44px"><i style="--c: #A78BFA"></i>REST · FCM</span>
 </div>
 </section>
 
@@ -503,7 +598,7 @@ html.js .reveal:not(.in){opacity:1;translate:none;filter:none}}
 <p style="margin: 16px 0 0; max-width: 520px; font-size: 17px; color: #C9CED6">Happy to talk Flutter or React Native work, mobile architecture, or the backend that goes with it.</p>
 </div>
 <div style="position: relative; flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<a class="btn" href="mailto:hazem.hassan120@gmail.com" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; background: #5CC8FF; color: #0A0C10; font-weight: 600; font-size: 15px; text-decoration: none">hazem.hassan120@gmail.com</a>
+<a class="btn shine" href="mailto:hazem.hassan120@gmail.com" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 12px; background: #5CC8FF; color: #0A0C10; font-weight: 600; font-size: 15px; text-decoration: none">hazem.hassan120@gmail.com</a>
 <div style="display: flex; gap: 12px">
 <a class="btn" href="https://www.linkedin.com/in/hazem-elgammal-423baa199/" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px; border: 1px solid #2A323D; background: #0F1318; color: #E8EBF0; font-weight: 500; font-size: 15px; text-decoration: none">LinkedIn ↗</a>
 <a class="btn" href="https://github.com/hazem120" target="_blank" rel="noopener" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px; border: 1px solid #2A323D; background: #0F1318; color: #E8EBF0; font-weight: 500; font-size: 15px; text-decoration: none">GitHub ↗</a>
@@ -744,6 +839,134 @@ window.M = (() => {
           ptr.on = false; if (spot) spot.classList.remove('on');
         }, { passive: true });
       }
+    }
+  }
+}
+// == Task 3: Hero upgrade ==
+{
+  const GLYPHS = '!<>-_\\/[]{}—=+*^?#01';
+
+  // Decode text from random glyphs, left to right (~25 fps glyph ticks). Resolves when the final text is in place.
+  M.scramble = (el, text, dur = 900) => new Promise(resolve => {
+    if (M.reduced || !el) { if (el) el.textContent = text; return resolve(); }
+    const prevPos = el.style.position;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const ghost = document.createElement('span');
+    ghost.textContent = text; ghost.style.color = 'transparent';
+    const ov = document.createElement('span');
+    ov.setAttribute('aria-hidden', 'true');
+    ov.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+    const done = document.createTextNode(''), rest = document.createElement('span');
+    rest.className = 'scr-g';
+    ov.append(done, rest);
+    el.replaceChildren(ghost, ov);
+    const n = text.length, at = i => dur * (0.2 + 0.8 * (i + 1) / n);
+    const t0 = performance.now();
+    let lastK = -1;
+    const frame = () => {
+      const t = performance.now() - t0;
+      if (t >= dur) { el.textContent = text; el.style.position = prevPos; return resolve(); }
+      let k = 0; while (k < n && t >= at(k)) k++;
+      let g = '';
+      for (let i = k; i < n; i++) g += text[i] === ' ' ? ' ' : GLYPHS[Math.random() * GLYPHS.length | 0];
+      if (k !== lastK) { done.data = text.slice(0, k); lastK = k; }
+      rest.textContent = g;
+      setTimeout(frame, 40);
+    };
+    frame();
+  });
+
+  const h1 = document.getElementById('hero-name');
+  if (h1 && !M.reduced) M.onHeroStart(() => setTimeout(() => M.scramble(h1, 'Hazem Hassan', 900), 80));
+
+  // Visibility of hero pieces (pause offscreen work)
+  const watchers = new Map();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => { const f = watchers.get(e.target); if (f) f(e.isIntersecting); });
+  }) : null;
+  const watch = (el, f) => { if (el && io) { watchers.set(el, f); io.observe(el); } };
+
+  // Rotating role line
+  const word = document.getElementById('tw-word');
+  if (word && !M.reduced) {
+    const words = ['Flutter apps', 'React Native apps', 'Next.js products', 'NestJS APIs', 'real-time trip flows', 'payment logic'];
+    const tw = word.parentElement;
+    let wi = 0, ci = words[0].length, phase = 'hold', timer = 0, on = true, waiting = false;
+    const sched = ms => { timer = setTimeout(tick, ms); };
+    function tick() {
+      timer = 0;
+      if (!on || document.hidden) { waiting = true; return; }
+      if (phase === 'hold') { phase = 'del'; tw.classList.add('typing'); return sched(30); }
+      if (phase === 'del') {
+        if (ci > 0) { word.textContent = words[wi].slice(0, --ci); return sched(30); }
+        wi = (wi + 1) % words.length; phase = 'type'; return sched(240);
+      }
+      const w = words[wi];
+      if (ci < w.length) { word.textContent = w.slice(0, ++ci); return sched(55); }
+      phase = 'hold'; tw.classList.remove('typing'); sched(1600);
+    }
+    const resume = () => { if (waiting && on && !document.hidden) { waiting = false; tick(); } };
+    watch(word.closest('p'), v => { on = v; resume(); });
+    document.addEventListener('visibilitychange', resume);
+    M.onHeroStart(() => sched(2600));
+  }
+
+  // Magnetic buttons + hover lift (fine pointer only)
+  if (M.fine && !M.reduced) {
+    document.querySelectorAll('.btn').forEach(b => {
+      let r = null, ox = 0, oy = 0;
+      const set = (x, y) => { ox = x; oy = y; b.style.setProperty('--mx', x.toFixed(2) + 'px'); b.style.setProperty('--my', y.toFixed(2) + 'px'); };
+      const move = M.raf(e => {
+        if (!r) return;
+        set(M.clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1) * 6,
+            M.clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1) * 6);
+      });
+      b.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse') return;
+        const q = b.getBoundingClientRect();
+        r = { left: q.left - ox, top: q.top - oy, width: q.width, height: q.height };
+        b.classList.add('mag');
+      });
+      b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') move(e); }, { passive: true });
+      b.addEventListener('pointerleave', () => { r = null; b.classList.remove('mag'); requestAnimationFrame(() => set(0, 0)); });
+    });
+  }
+
+  // Phone: route animation, 3D tilt
+  const phone = document.getElementById('phone');
+  const svg = document.getElementById('ps-svg');
+  const visual = phone && phone.closest('.hero-visual');
+  if (svg && M.reduced) {
+    svg.querySelectorAll('animate, animateMotion').forEach(a => a.remove());
+    const car = document.getElementById('ps-car');
+    if (car) car.setAttribute('transform', 'translate(92 140)');
+  }
+  if (phone && visual) {
+    let vis = true;
+    const tilt = M.fine && !M.reduced;
+    let tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0;
+    const loop = () => {
+      cx = M.lerp(cx, tx, 0.08); cy = M.lerp(cy, ty, 0.08);
+      phone.style.setProperty('--rx', cx.toFixed(2) + 'deg');
+      phone.style.setProperty('--ry', cy.toFixed(2) + 'deg');
+      rafId = Math.abs(cx - tx) + Math.abs(cy - ty) > 0.02 ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!rafId) rafId = requestAnimationFrame(loop); };
+    watch(visual, v => {
+      vis = v;
+      if (svg && svg.pauseAnimations && !M.reduced) v ? svg.unpauseAnimations() : svg.pauseAnimations();
+      if (!v && tilt) { tx = ty = 0; kick(); }
+    });
+    if (tilt) {
+      phone.parentElement.classList.remove('phone-float');
+      addEventListener('pointermove', M.raf(e => {
+        if (!vis || e.pointerType !== 'mouse') return;
+        const q = visual.getBoundingClientRect();
+        const dx = (e.clientX - (q.left + q.width / 2)) / (innerWidth / 2);
+        const dy = (e.clientY - (q.top + q.height / 2)) / (innerHeight / 2);
+        ty = M.clamp(dx, -1, 1) * 10; tx = M.clamp(-dy, -1, 1) * 10; kick();
+      }), { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { tx = ty = 0; kick(); });
     }
   }
 }
